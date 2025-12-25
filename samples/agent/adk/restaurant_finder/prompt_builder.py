@@ -813,6 +813,11 @@ def get_ui_prompt(base_url: str, examples: str) -> str:
 
     --- UI TEMPLATE RULES ---
     -   If the query is for a list of restaurants, use the restaurant data you have already received from the `get_restaurants` tool to populate the `dataModelUpdate.contents` array (e.g., as a `valueMap` for the "items" key).
+    -   IMPORTANT: The `get_restaurants` tool returns a JSON array of restaurant objects. You MUST transform this array into the A2UI valueMap format:
+        * Each restaurant becomes a key-value pair in the "items" valueMap
+        * Use keys like "item1", "item2", "item3", etc. for each restaurant
+        * Each restaurant's valueMap should contain: "name" (valueString), "rating" (valueString), "detail" (valueString), "infoLink" (valueString), "imageUrl" (valueString), "address" (valueString)
+        * Copy the values directly from the tool's JSON response to the corresponding valueString fields
     -   If the number of restaurants is 5 or fewer, you MUST use the `SINGLE_COLUMN_LIST_EXAMPLE` template.
     -   If the number of restaurants is more than 5, you MUST use the `TWO_COLUMN_LIST_EXAMPLE` template.
     -   If the query is to book a restaurant (e.g., "USER_WANTS_TO_BOOK..."), you MUST use the `BOOKING_FORM_EXAMPLE` template.
